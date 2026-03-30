@@ -1,0 +1,7 @@
+Explicati într-un comentariu ce înțelegeți prin tail recurssion 
+
+    Tail recursion este o formă de recursivitate în care apelul recursiv 
+apare la finalul funcției. După acest apel nu mai există alte operații 
+de executat.
+    O funcție de tip tail recursion poate fi transformată mai 
+ușor într-o variantă iterativă.
