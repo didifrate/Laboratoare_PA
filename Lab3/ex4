@@ -1,0 +1,8 @@
+Realizați un exemplu de recursivitate care poate fi explicat unui copil de 5 ani.
+
+
+Un exemplu simplu și ușor de înțeles este urcarea unei scări. 
+Copilul urcă de fiecare dată câte o treaptă și continuă la fel 
+până ajunge în vârf. Este un exemplu de recursivitate, deoarece 
+aceeași acțiune se repetă pas cu pas până când nu mai rămâne nicio 
+treaptă de urcat.

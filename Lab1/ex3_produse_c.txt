@@ -1,0 +1,13 @@
+Exercitiul 3
+
+Produse celebre care folosesc C:
+1. Linux kernel
+2. Git
+3. PostgreSQL
+4. Redis
+5. SQLite
+6. Docker (componente de baza)
+7. CPython (implementarea de referinta a Python)
+8. Nginx
+9. OpenSSL
+10. VLC media player
