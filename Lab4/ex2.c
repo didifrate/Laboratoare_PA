@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <time.h>
 
-#define N 10000
-
+#define N 20000
+// Sorteaza vectorul cu Bubble Sort.
 void bubbleSort(int v[], int n) 
 {
     int i, j, aux;
@@ -21,6 +21,7 @@ void bubbleSort(int v[], int n)
     }
 }
 
+// Sorteaza vectorul cu Insertion Sort.
 void insertionSort(int v[], int n) 
 {
     int i, j, key;
@@ -37,6 +38,7 @@ void insertionSort(int v[], int n)
     }
 }
 
+// Sorteaza vectorul cu Selection Sort.
 void selectionSort(int v[], int n) 
 {
     int i, j, min, aux;
@@ -56,6 +58,7 @@ void selectionSort(int v[], int n)
     }
 }
 
+// Interclaseaza doua sub-secvente sortate pentru merge sort.
 void interclasare(int v[], int st, int mij, int dr) 
 {
     int temp[N];
@@ -79,6 +82,7 @@ void interclasare(int v[], int st, int mij, int dr)
         v[i] = temp[k];
 }
 
+// Sorteaza recursiv vectorul cu Merge Sort.
 void mergeSort(int v[], int st, int dr) 
 {
     if (st < dr) 
@@ -90,6 +94,7 @@ void mergeSort(int v[], int st, int dr)
     }
 }
 
+// Partitioneaza vectorul pentru Quick Sort.
 int partitionare(int v[], int st, int dr) 
 {
     int pivot = v[dr];
@@ -113,6 +118,7 @@ int partitionare(int v[], int st, int dr)
     return i + 1;
 }
 
+// Sorteaza recursiv vectorul cu Quick Sort.
 void quickSort(int v[], int st, int dr) {
     if (st < dr) 
     {
@@ -122,6 +128,7 @@ void quickSort(int v[], int st, int dr) {
     }
 }
 
+// Genereaza date aleatoare, masoara timpii si afiseaza rezultatele.
 int main() 
 {
     int bubble[N], insertion[N], selection[N], merge[N], quick[N];
@@ -129,6 +136,7 @@ int main()
 
     srand(time(NULL));
 
+    //generarea numerelor aleatoare si copierea lor in cei 5 vectori
     for (i = 0; i < N; i++) 
     {
         x = rand() % 100000;  

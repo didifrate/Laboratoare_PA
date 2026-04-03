@@ -2,18 +2,21 @@
 
 #define N 10
 
+// Afiseaza elementele unui vector de int.
 void afisareInt(int v[], int n) 
 {
     for (int i = 0; i < n; i++) printf("%d ", v[i]);
     printf("\n");
 }
 
+// Afiseaza elementele unui vector de double.
 void afisareDouble(double v[], int n) 
 {
     for (int i = 0; i < n; i++) printf("%.6lf ", v[i]);
     printf("\n");
 }
 
+// Afiseaza elementele unui vector de char.
 void afisareChar(char v[], int n) 
 {
     for (int i = 0; i < n; i++) printf("%c ", v[i]);
@@ -22,6 +25,7 @@ void afisareChar(char v[], int n)
 
 //int
 
+// Sorteaza un vector de int cu Bubble Sort. Complexitate: O(n^2).
 void bubbleInt(int v[], int n) 
 {
     int i, j, aux;
@@ -35,22 +39,25 @@ void bubbleInt(int v[], int n)
             }
 }
 
+// Sorteaza un vector de int cu Insertion Sort. Complexitate: O(n^2).
 void insertionInt(int v[], int n) 
 {
-    int i, j, key;
+    int i, j, key;//key = elementul pe care vrem să-l 
+    //punem la locul lui corect
     for (i = 1; i < n; i++) 
     {
         key = v[i];
-        j = i - 1;
+        j = i - 1;//elementul din stanga lui key
         while (j >= 0 && v[j] > key) 
         {
-            v[j + 1] = v[j];
+            v[j + 1] = v[j];//mut elementul mai mare cu o poziție la dreapta
             j--;
         }
-        v[j + 1] = key;
+        v[j + 1] = key;//punem key în poziția corectă
     }
 }
 
+// Sorteaza un vector de int cu Selection Sort. Complexitate: O(n^2).
 void selectionInt(int v[], int n) 
 {
     int i, j, min, aux;
@@ -65,6 +72,7 @@ void selectionInt(int v[], int n)
     }
 }
 
+// ia două bucăți deja sortate și le unește într-una singură, tot sortată
 void mergeInt(int v[], int st, int mij, int dr) 
 {
     int temp[N];
@@ -75,24 +83,31 @@ void mergeInt(int v[], int st, int mij, int dr)
         if (v[i] < v[j]) temp[k++] = v[i++];
         else temp[k++] = v[j++];
     }
-
+    //dacă au rămas elemente
     while (i <= mij) temp[k++] = v[i++];
     while (j <= dr) temp[k++] = v[j++];
 
-    for (i = st, k = 0; i <= dr; i++, k++) v[i] = temp[k];
+    // copiem inapoi in vectorul original
+    for (i = st, k = 0; i <= dr; i++, k++) 
+        v[i] = temp[k];
 }
 
+// împarte vectorul în bucăți mai mici
 void mergeSortInt(int v[], int st, int dr) 
 {
     if (st < dr) 
     {
         int mij = (st + dr) / 2;
-        mergeSortInt(v, st, mij);
-        mergeSortInt(v, mij + 1, dr);
-        mergeInt(v, st, mij, dr);
+        mergeSortInt(v, st, mij);//sorteaza prima jumatate
+        mergeSortInt(v, mij + 1, dr);//sprteaza a doua jumatate
+        mergeInt(v, st, mij, dr);//uneste cele doua jumatati sortate
     }
 }
 
+/* Partitioneaza vectorul de int pentru Quick Sort.
+alege un pivot (de obicei ultimul element) și rearanjează vectorul 
+astfel încât toate elementele mai mici decât pivotul să fie în stânga lui,
+iar cele mai mari să fie în dreapta lui. Returnează poziția finală a pivotului. */
 int partitionInt(int v[], int st, int dr) 
 {
     int pivot = v[dr];
@@ -116,18 +131,20 @@ int partitionInt(int v[], int st, int dr)
     return i + 1;
 }
 
+// Sorteaza recursiv un vector de int cu Quick Sort. Complexitate: O(n log n).
 void quickSortInt(int v[], int st, int dr) 
 {
     if (st < dr) 
     {
-        int p = partitionInt(v, st, dr);
-        quickSortInt(v, st, p - 1);
-        quickSortInt(v, p + 1, dr);
+        int p = partitionInt(v, st, dr);//pune un pivot la locul lui corect
+        quickSortInt(v, st, p - 1);//sorteaza partea stanga a pivotului
+        quickSortInt(v, p + 1, dr);//sorteaza partea dreapta a pivotului    
     }
 }
 
 //double
 
+// Sorteaza un vector de double cu Bubble Sort. Complexitate: O(n^2).
 void bubbleDouble(double v[], int n) 
 {
     int i, j;
@@ -142,6 +159,7 @@ void bubbleDouble(double v[], int n)
             }
 }
 
+// Sorteaza un vector de double cu Insertion Sort. Complexitate: O(n^2).
 void insertionDouble(double v[], int n) 
 {
     int i, j;
@@ -159,6 +177,7 @@ void insertionDouble(double v[], int n)
     }
 }
 
+// Sorteaza un vector de double cu Selection Sort. Complexitate: O(n^2).
 void selectionDouble(double v[], int n) 
 {
     int i, j, min;
@@ -174,6 +193,7 @@ void selectionDouble(double v[], int n)
     }
 }
 
+// Interclaseaza doua sub-secvente sortate (double) in merge sort.
 void mergeDouble(double v[], int st, int mij, int dr) 
 {
     double temp[N];
@@ -191,6 +211,7 @@ void mergeDouble(double v[], int st, int mij, int dr)
     for (i = st, k = 0; i <= dr; i++, k++) v[i] = temp[k];
 }
 
+// Sorteaza recursiv un vector de double cu Merge Sort. Complexitate: O(n log n).
 void mergeSortDouble(double v[], int st, int dr) 
 {
     if (st < dr) 
@@ -202,6 +223,7 @@ void mergeSortDouble(double v[], int st, int dr)
     }
 }
 
+// Partitioneaza vectorul de double pentru Quick Sort.
 int partitionDouble(double v[], int st, int dr) 
 {
     double pivot = v[dr], aux;
@@ -225,6 +247,7 @@ int partitionDouble(double v[], int st, int dr)
     return i + 1;
 }
 
+// Sorteaza recursiv un vector de double cu Quick Sort. Complexitate: O(n log n).
 void quickSortDouble(double v[], int st, int dr) 
 {
     if (st < dr) 
@@ -237,6 +260,7 @@ void quickSortDouble(double v[], int st, int dr)
 
 //char
 
+// Sorteaza un vector de char cu Bubble Sort. Complexitate: O(n^2).
 void bubbleChar(char v[], int n) 
 {
     int i, j;
@@ -251,6 +275,7 @@ void bubbleChar(char v[], int n)
             }
 }
 
+// Sorteaza un vector de char cu Insertion Sort. Complexitate: O(n^2).
 void insertionChar(char v[], int n) 
 {
     int i, j;
@@ -268,6 +293,7 @@ void insertionChar(char v[], int n)
     }
 }
 
+// Sorteaza un vector de char cu Selection Sort. Complexitate: O(n^2).
 void selectionChar(char v[], int n) 
 {
     int i, j, min;
@@ -283,6 +309,7 @@ void selectionChar(char v[], int n)
     }
 }
 
+// Interclaseaza doua sub-secvente sortate (char) in merge sort.
 void mergeChar(char v[], int st, int mij, int dr) 
 {
     char temp[N];
@@ -299,6 +326,7 @@ void mergeChar(char v[], int st, int mij, int dr)
     for (i = st, k = 0; i <= dr; i++, k++) v[i] = temp[k];
 }
 
+// Sorteaza recursiv un vector de char cu Merge Sort. Complexitate: O(n log n).
 void mergeSortChar(char v[], int st, int dr) 
 {
     if (st < dr) 
@@ -310,6 +338,7 @@ void mergeSortChar(char v[], int st, int dr)
     }
 }
 
+// Partitioneaza vectorul de char pentru Quick Sort.
 int partitionChar(char v[], int st, int dr) 
 {
     char pivot = v[dr], aux;
@@ -333,6 +362,7 @@ int partitionChar(char v[], int st, int dr)
     return i + 1;
 }
 
+// Sorteaza recursiv un vector de char cu Quick Sort. Complexitate: O(n log n).
 void quickSortChar(char v[], int st, int dr) 
 {
     if (st < dr) 
@@ -343,6 +373,7 @@ void quickSortChar(char v[], int st, int dr)
     }
 }
 
+// Initializeaza datele, sorteaza si afiseaza rezultatele.
 int main() 
 {
     int b1[N] = {-47, 46, -91, -64, 100, 92, -20, 83, -12, 10};
