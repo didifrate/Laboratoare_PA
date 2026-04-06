@@ -34,7 +34,7 @@ void push(int x) {
     stiva[top] = x;
 }
 
-// scoate ultimul element din stivă
+// scoate ultimul element din stivă si il returneaza
 int pop() {
     if (stackIsEmpty()) {
         printf("Stiva este goala. Nu se poate face pop.\n");
@@ -74,7 +74,8 @@ void afisareStiva() {
 
 
   // COADA
-
+/*front = primul introdus
+rear = ultimul introdus*/
 
 // vectorul în care ținem elementele cozii
 int coada[MAX];
@@ -155,8 +156,9 @@ int main() {
     push(30);
 
     afisareStiva();
-
+    //afiseaza elementul din vârf
     printf("Peek stiva: %d\n", stackPeek());
+    //scoate elementul din vârf si il afiseaza
     printf("Pop: %d\n", pop());
 
     afisareStiva();
@@ -181,8 +183,9 @@ int main() {
     enqueue(3);
 
     afisareCoada();
-
+    // afisare primul element din coada
     printf("Peek coada: %d\n", queuePeek());
+    // scoate primul element din coada si il afiseaza
     printf("Dequeue: %d\n", dequeue());
 
     afisareCoada();
