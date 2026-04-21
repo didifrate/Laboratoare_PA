@@ -1,0 +1,17 @@
+    Arborele AVL este un arbore binar de căutare care se păstrează echilibrat. 
+Asta înseamnă că, pentru fiecare nod, partea stângă și partea dreaptă nu
+trebuie să difere prea mult ca înălțime. Mai simplu spus, arborele nu este
+lăsat să se încline prea tare într-o singură parte. Din cauza acestui echilibru,
+căutarea, inserarea și ștergerea se fac repede. Dacă arborele se dezechilibrează, 
+el se repară prin rotații.
+
+    Arborele B, numit și B-tree, este tot un arbore de căutare echilibrat, dar nu este 
+binar. Asta înseamnă că un nod poate avea mai mult de doi copii și poate conține mai 
+multe valori. Ideea lui este să fie mai lat și mai scund decât un arbore binar, ca să 
+se ajungă mai repede la date. De aceea este folosit mai ales în baze de date și în 
+sisteme de fișiere, unde trebuie gestionate foarte multe informații.
+
+    Diferența principală este că arborele AVL este un arbore binar, deci fiecare nod are cel 
+mult doi copii, iar accentul este pus pe păstrarea unui echilibru strict. Arborele B nu 
+este binar, poate avea mulți copii într-un nod și este gândit special pentru a lucra 
+eficient cu volume mari de date.
